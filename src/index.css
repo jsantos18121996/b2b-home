@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300..900;1,300..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Paleta basada en ClickAndBook Plus (style.min.css):
+ *   --primary-color    #e3507c  (rosa)
+ *   --secondary-color  #4926ca  (violeta)
+ *   --tertiary-color   #4ebcef  (celeste)
+ *   --quaternary-color #afd200  (lima)
+ *   --quinary-color    #ffcc00  (amarillo)
+ *   --text-color       #455873
+ *   footer             #203559
+ *   --bg-gray          #f8fbfe
+ */
+@layer base {
+  :root {
+    --background: 210 75% 98%;
+    --foreground: 215 25% 36%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 26%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 26%;
+
+    --primary: 342 72% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 253 68% 47%;
+    --secondary-foreground: 0 0% 100%;
+
+    --tertiary: 199 83% 62%;
+    --tertiary-foreground: 0 0% 100%;
+
+    --lime: 69 100% 41%;
+    --sun: 48 100% 50%;
+
+    --navy: 218 47% 24%;
+    --navy-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 211 18% 45%;
+
+    --accent: 342 72% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 155 63% 41%;
+    --success-foreground: 0 0% 100%;
+
+    --info: 199 83% 62%;
+    --info-foreground: 0 0% 100%;
+
+    --warning: 45 100% 51%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 359 100% 41%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 342 72% 60%;
+
+    --radius: 0.875rem;
+
+    --brand-gradient: linear-gradient(90deg, #e3507c 0%, #4926ca 50%, #4ebcef 100%);
+    --brand-gradient-diagonal: linear-gradient(135deg, #e3507c 0%, #4926ca 55%, #4ebcef 100%);
+
+    --shadow-card: 0 4px 20px -4px hsla(218, 47%, 24%, 0.08), 0 2px 8px -2px hsla(218, 47%, 24%, 0.04);
+    --shadow-card-hover: 0 20px 40px -12px hsla(253, 68%, 30%, 0.25), 0 6px 16px -6px hsla(218, 47%, 24%, 0.12);
+    --shadow-elevated: 0 20px 40px -12px hsla(218, 47%, 24%, 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-navy;
+  }
+}
+
+@layer components {
+  .bg-brand-gradient {
+    background-image: var(--brand-gradient);
+  }
+
+  .bg-brand-gradient-diagonal {
+    background-image: var(--brand-gradient-diagonal);
+  }
+
+  .text-brand-gradient {
+    background-image: var(--brand-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Botón "Iniciar sesión": degradado animado + brillo que recorre el botón */
+  .btn-login {
+    @apply relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 font-bold text-white;
+    background-image: linear-gradient(90deg, #e3507c, #4926ca, #4ebcef, #e3507c);
+    background-size: 300% 100%;
+    animation: gradient-shift 6s ease infinite;
+    box-shadow: 0 8px 24px -6px rgba(227, 80, 124, 0.55), 0 0 0 0 rgba(227, 80, 124, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .btn-login::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: shine 3.2s ease-in-out infinite;
+  }
+
+  .btn-login:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 14px 32px -8px rgba(73, 38, 202, 0.6), 0 0 0 4px rgba(227, 80, 124, 0.18);
+  }
+
+  .btn-login:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px #e3507c;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-login,
+  .btn-login::after {
+    animation: none;
+  }
+}
