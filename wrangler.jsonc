@@ -1,0 +1,11 @@
+{
+  // Configuración de despliegue en Cloudflare (Workers con static assets).
+  // El nombre debe coincidir con el del Worker creado en el dashboard.
+  "name": "b2b-home",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Devuelve index.html para rutas de React Router como /login
+    "not_found_handling": "single-page-application"
+  }
+}
